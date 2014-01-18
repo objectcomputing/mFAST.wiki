@@ -6,6 +6,13 @@ mFAST is dependent on the following tools/libraries:
 * CMake 2.8.8 or higher [http://cmake.org]
 * tinyXML2 [http://www.grinninglizard.com/tinyxml2] (setup as a submodule in the git repository)
 
+### Download the code
+
+    $ git clone https://github.com/objectcomputing/mFAST.git
+    $ cd mFAST
+    $ git submodule init
+    $ git submodule update
+
 ### Building the code
 mFAST uses CMake as its build system. On Unix systems, you can simply following the instruction below to compile the code.
 
