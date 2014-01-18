@@ -16,7 +16,6 @@ mFAST is dependent on the following tools/libraries:
 ### Building the code
 mFAST uses CMake as its build system. On Unix systems, you can simply following the instruction below to compile the code.
 
-    $ cd mfast
     $ mkdir build
     $ cd build
     $ cmake ..
