@@ -39,6 +39,8 @@ To make sure mFAST will work correctly on your platform, you can run the unit te
 
 On a Microsoft Windows system with MSVC, you can download the CMake GUI tool to generate MSVC project files. The building process and unit test program require the boost DLLs; therefore make sure the BOOST DLL path is in your PATH environment variable before compiling mFAST.
 
+### Developing applications to link mFAST
+
 Once installed, mFAST provides CMake find module to make develop mFAST application with CMake easier.
 Here is a basic example of CMakLists.txt for an mFAST application.
 
@@ -54,3 +56,6 @@ Here is a basic example of CMakLists.txt for an mFAST application.
     add_executable (test ${FASTTYPEGEN_model_OUTPUTS} main.cpp)
     target_link_libraries (test ${MFAST_LIBRARIES} )
  
+If you installed the mFAST package in default system search paths, you may invoke cmake to generate Makefiles directly. If it's not in your default search paths, remember to set CMAKE_PREFIX_PATH variable correctly. Like,
+
+    $ cmake .. -DCMAKE_PREFIX_PATH=/opt
