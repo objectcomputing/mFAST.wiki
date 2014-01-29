@@ -38,3 +38,19 @@ The build system can be configured via `-DOption=Value` syntax when invoking cma
 To make sure mFAST will work correctly on your platform, you can run the unit test program `$MFAST_BUILD_DIR/tests/mfast_test`.
 
 On a Microsoft Windows system with MSVC, you can download the CMake GUI tool to generate MSVC project files. The building process and unit test program require the boost DLLs; therefore make sure the BOOST DLL path is in your PATH environment variable before compiling mFAST.
+
+Once installed, mFAST provides CMake find module to make develop mFAST application with CMake easier.
+Here is a basic example of CMakLists.txt for an mFAST application.
+
+    cmake_minimum_required(VERSION 2.8)
+    FIND_PACKAGE(mFAST REQUIRED COMPONENTS
+                 coder ## needed only for FAST encoder/decoder
+                 json) ## needed only for JSON encoder/decoder
+
+    INCLUDE_DIRECTORIES(${MFAST_INCLUDE_DIR})
+    LINK_DIRECTORIES(${MFAST_LIBRARY_DIRS})
+
+    FASTTYPEGEN_TARGET(model model.xml) ## generate model.{h,inl,cpp} files from model.xml
+    add_executable (test ${FASTTYPEGEN_model_OUTPUTS} main.cpp)
+    target_link_libraries (test ${MFAST_LIBRARIES} )
+ 
