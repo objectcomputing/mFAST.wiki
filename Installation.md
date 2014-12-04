@@ -34,10 +34,12 @@ mFAST is dependent on the following tools/libraries:
     $ rename mFAST-master mFAST
     $ xcopy /s %TINYXML2_HOME%\* mFAST\tinyxml2
 
-
-
 ### Building the code
-mFAST uses CMake as its build system. On Unix systems, you can simply following the instruction below to compile the code.
+mFAST uses CMake as its build system. CMake works on either linux or Windows with several compilers.
+These instructions assume GCC on Linux and Visual C++ on Windows.
+
+#### On Unix systems
+Simply following the instruction below to compile the code.
 
     $ mkdir build
     $ cd build
@@ -60,7 +62,38 @@ The build system can be configured via `-DOption=Value` syntax when invoking cma
 
 To make sure mFAST will work correctly on your platform, you can run the unit test program `$MFAST_BUILD_DIR/tests/mfast_test`.
 
-On a Microsoft Windows system with MSVC, you can download the CMake GUI tool to generate MSVC project files. The building process and unit test program require the boost DLLs; therefore make sure the BOOST DLL path is in your PATH environment variable before compiling mFAST.
+#### On a Microsoft Windows
+Download the CMake GUI tool to generate MSVC project files.  This is normally installed automatically when you install CMake.
+
+* Using the Start menu, run the "CMake (cmake-gui)" program
+  * Where is the source code: 
+    * Browse to the [MFAST_HOME] directory
+   
+  * Where to build the binaries: 
+    * Enter mFAST_HOME/build
+      * Note: or pick another directory to contain the generated visual studio solution.
+           
+  * Click the [Configure] button. 
+      * If it says "Build directory does not exist, should I create it?" say "Yes"
+      * When it asks "Specify the generator for this project" pick your version of visual studio.
+      * You will get an "Error in configuration" message and a bunch of red in the middle box.  
+        * Examine the red suggested settings, adjust as necessary.
+  * Click the [Add Entry] button.
+      * Name: BOOST_ROOT
+      * Type: Path
+      * Value:  the boost root directory
+      * Description:  Boost library path
+
+ * Click [Configure] again.
+   * There should be no errors.
+    
+ * Click [Generate]
+    * This should be successful
+    
+ At this point there is a visual studio solution file (mFAST.sln) in the [MFAST_HOME]\build directory.
+ You may open it with visual studio to actually build mFAST.
+     
+The building process and unit test program require the boost DLLs; therefore make sure the BOOST DLL path is in your PATH environment variable before compiling mFAST.
 
 ### Developing applications to link mFAST
 
