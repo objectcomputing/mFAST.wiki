@@ -2,16 +2,39 @@
 
 mFAST is dependent on the following tools/libraries:
 
-* BOOST 1.53 or higher [http://www.boost.org]
-* CMake 2.8.8 or higher [http://cmake.org]
-* tinyXML2 [http://www.grinninglizard.com/tinyxml2] (setup as a submodule in the git repository)
+* BOOST 1.53 or higher 
+  * See the [Boost home page](http://www.boost.org)
+  * It is recommended to actually build the libraries.
+  * Be sure to install the libraries, or copy the contents of the stage directory to the desired location.
+* CMake 2.8.8 or higher
+  * See the [CMake home page](http://cmake.org)
+* tinyXML2 
+  * See the [tinyXML2 home page](http://www.grinninglizard.com/tinyxml2/)
+  * If you are cloning mFAST rather than getting it as a zip file, you do not need to install tinyXML2.  It will be installed automatically as a submodule of mFAST.
 
-### Download the code
-
+### Download the code either by cloning the project or getting it as a ZIP file.
+#### To clone the project (recommended)
     $ git clone https://github.com/objectcomputing/mFAST.git
     $ cd mFAST
     $ git submodule init
     $ git submodule update
+
+#### To get the project as a ZIP file
+    On the mFAST main page click the Download ZIP button
+    Unzip the resulting file into the parent directory parent directory which will contain the mFAST project directory.
+    Use the same technique to get and unpack tinyXML2 as a ZIP file.
+    Set the environment variable TINYXML2_HOME to the directory where you unpacked tinyXML2.
+      (note: this directory name will end in `tinyxml2-master`.)
+
+    On linux
+    $ mv mFAST-master mFAST
+    $ cp -r $TINYXML2_HOME/* mFAST/tinyxml2
+
+    On Windows
+    $ rename mFAST-master mFAST
+    $ xcopy /s %TINYXML2_HOME%\* mFAST\tinyxml2
+
+
 
 ### Building the code
 mFAST uses CMake as its build system. On Unix systems, you can simply following the instruction below to compile the code.
