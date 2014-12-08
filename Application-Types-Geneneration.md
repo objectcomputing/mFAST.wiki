@@ -1,4 +1,12 @@
-mFAST provides two approaches to incorporate FAST template specification into applications. The first (and preferred) approach is using the tool `fast_type_gen` to  generate C++ types for corresponding FAST templates. Using the generated C++ types makes it easier to read/write application code and provides stronger type safety. It also eliminates the need to parse the XML specification at runtime and thus reduce application memory footprint. The `fast_type_gen` tool is located under the `$MFAST_BUILD_DIR/bin` directory. At current stage, it only takes FAST XML files as its arguments and generating C++ files without any options like the following.
+mFAST provides two approaches to incorporate FAST template specification into applications. 
+
+The first (and preferred) approach is using the tool `fast_type_gen` to  generate C++ types for corresponding FAST templates. Using the generated C++ types makes it easier to read/write application code and provides stronger type safety. It also eliminates the need to parse the XML specification at run-time and thus reduce application memory footprint. 
+[[Using fast_type_gen|FastTypeGen]] 
+
+The second approach is to use a template specification is to explicitly read the XML file in the application; however, this approach loses type safety and the XML parser would increase the application memory footprint.
+[[Run-time XML Parsing|RuntimeXmlParsing]]
+
+The `fast_type_gen` tool is located under the `$MFAST_BUILD_DIR/bin` directory. At current stage, it only takes FAST XML files as its arguments and generating C++ files without any options like the following.
 
     $MFAST_BUILD_DIR/bin/fast_type_gen test1.xml test2.xml
 
@@ -10,4 +18,3 @@ To encode/decode FAST messages correctly, each FAST template must have a unique 
 
 There are some limitations in the current implementation of mFAST. For one, `fast_type_gen` is not robust enough to report syntactic or semantic errors from its input files. It's possible that the code generation process can succeed and yet the generated code won't compile or even executed correctly if errors exist in its input files. For example, if the names of templates or fields are not valid C++ identifiers, the generated code would not compile. This is an issue to be addressed in the future release of this product.
 
-Another approach to use a template specification is to explicitly read the XML file in the application; however, this approach loses type safety and the XML parser would increase the application memory footprint. 
