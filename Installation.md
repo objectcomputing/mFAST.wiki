@@ -36,9 +36,9 @@ mFAST is dependent on the following tools/libraries:
 
 ### Building the code
 mFAST uses CMake as its build system. CMake works on either linux or Windows with several compilers.
-These instructions assume GCC on Linux and Visual C++ on Windows.
+These instructions assume GCC on Unix/Linux and Visual C++ on Windows.
 
-#### On Unix systems
+#### On Unix/Linux systems
 Simply following the instruction below to compile the code.
 
     $ mkdir build
@@ -62,7 +62,7 @@ The build system can be configured via `-DOption=Value` syntax when invoking cma
 
 To make sure mFAST will work correctly on your platform, you can run the unit test program `$MFAST_BUILD_DIR/tests/mfast_test`.
 
-#### On a Microsoft Windows
+#### On Microsoft Windows
 Download the CMake GUI tool to generate MSVC project files.  This is normally installed automatically when you install CMake.
 
 * Using the Start menu, run the "CMake (cmake-gui)" program
