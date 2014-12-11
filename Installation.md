@@ -5,6 +5,8 @@ mFAST is dependent on the following tools/libraries:
 * BOOST 1.53 or higher 
   * See the [Boost home page](http://www.boost.org)
   * It is recommended to actually build the libraries.
+  * Be sure you build (or install) a 64 bit version of the library 
+    * use address-model=64 on the b2 command line
   * Be sure to install the libraries, or copy the contents of the stage directory to the desired location.
 * CMake 2.8.8 or higher
   * See the [CMake home page](http://cmake.org)
@@ -38,8 +40,8 @@ mFAST is dependent on the following tools/libraries:
 mFAST uses CMake as its build system. CMake works on either linux or Windows with several compilers.
 These instructions assume GCC on Unix/Linux and Visual C++ on Windows.
 
-#### On Unix/Linux systems
-Simply following the instruction below to compile the code.
+#### On Unix/Linux systems, or when using MinGW on Windows
+Follow the instruction below to compile the code.
 
     $ mkdir build
     $ cd build
