@@ -18,6 +18,8 @@ These instructions assume GCC on Unix/Linux and Visual C++ on Windows.
 #### On Unix/Linux systems, or when using MinGW on Windows
 Follow the instruction below to compile the code.
 
+
+    $ cd mFAST
     $ mkdir build
     $ cd build
     $ cmake ..
