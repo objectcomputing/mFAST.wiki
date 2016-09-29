@@ -35,7 +35,7 @@ The build system can be configured via `-DOption=Value` syntax when invoking cma
     - Release
     - RelWithDebInfo
     - MinSizeRel
-* BUILD\_SHARED\_LIBS : whether to build mFAST as shared/dynamic linked library. Valid values are ON and OFF with default OFF. If the value is ON,  both static and shared library would be built. Notice that for application to link against mFAST shared libraries, the preprocessor macro MAST\_DYN\_LINK must be defined for the application sources.
+* BUILD\_SHARED\_LIBS : whether to build mFAST as shared/dynamic linked library. Valid values are ON and OFF with default OFF. If the value is ON,  both static and shared library would be built. Notice that for application to link against mFAST shared libraries, the preprocessor macro MFAST\_DYN\_LINK must be defined for the application sources.
 * BOOST\_ROOT : specify the root directory for your BOOST installation. If you have a problem with the build system finding your BOOST installation after specifying BOOST_ROOT, use `cmake --help-module FindBoost` in the command line to get further information.
 * CMAKE\_INSTALL\_PREFIX : specify the installation prefix for mFAST libraries and code generation tool.
 
