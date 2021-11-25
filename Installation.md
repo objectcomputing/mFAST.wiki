@@ -77,7 +77,7 @@ The building process and unit test program require the boost DLLs; therefore mak
 ### Developing applications to link mFAST
 
 Once installed, mFAST provides CMake find module to make develop mFAST application with CMake easier.
-Here is a basic example of CMakLists.txt for an mFAST application.
+Here is a basic example of CMakeLists.txt for an mFAST application.
 
     cmake_minimum_required(VERSION 2.8)
     FIND_PACKAGE(mFAST REQUIRED COMPONENTS
